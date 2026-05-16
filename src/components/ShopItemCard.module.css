@@ -1,0 +1,64 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s, box-shadow 0.2s, border 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-pop); }
+.owned { border-color: var(--color-mint-deep); }
+.equipped { border-color: var(--color-rose-deep); background: linear-gradient(180deg, #fff5f7, white); }
+
+.preview {
+  position: relative;
+  height: 130px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, var(--color-sky) 0%, var(--color-cream) 100%);
+  border-bottom: 2px dashed var(--border);
+}
+.emoji { font-size: 72px; animation: bob 3.5s ease-in-out infinite; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.12)); }
+.equippedTag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  background: var(--color-rose-deep);
+  color: white;
+  border-radius: var(--radius-pill);
+}
+
+.body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.name { font-size: 15px; }
+.desc { font-size: 12.5px; color: var(--text-soft); flex: 1; min-height: 32px; }
+.row { display: flex; justify-content: flex-end; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 13px;
+  border: 2px solid;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.btnBuy {
+  background: var(--color-butter);
+  border-color: var(--color-butter-deep);
+  color: #8a6b1a;
+  box-shadow: 0 3px 0 var(--color-butter-deep);
+}
+.btnBuy:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 5px 0 var(--color-butter-deep); }
+.btnEquip {
+  background: var(--color-mint);
+  border-color: var(--color-mint-deep);
+  color: #3f7a5e;
+  box-shadow: 0 3px 0 var(--color-mint-deep);
+}
+.btnEquip:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--color-mint-deep); }
+.btnGhost { background: transparent; border-color: var(--color-rose-deep); color: var(--color-rose-deep); }
+.btnDisabled { opacity: 0.5; cursor: not-allowed; }
